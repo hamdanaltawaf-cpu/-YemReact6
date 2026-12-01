@@ -573,3 +573,14 @@ test('Desktop upload action has one label and account page colors do not reach t
   assert.match(tokens, /main:has\(\.account-page, \.settings-page\) \{[\s\S]*?--bg: #f5f1ea;/);
   assert.doesNotMatch(tokens, /body:has\(\.account-page, \.settings-page\)/);
 });
+
+test('Library phone header restores wordmark and hides upload without changing account selectors', () => {
+  const header = fs.readFileSync('src/components/Header.tsx', 'utf8');
+  assert.match(header, /path === '\/library' \? ' header-row-library' : ''/);
+  const css = fs.readFileSync('src/app/interface-foundation.css', 'utf8');
+  assert.match(
+    css,
+    /@media \(max-width: 639px\) \{\s*\.site-header \.header-row-library \.brand > span \{\s*display: block;/,
+  );
+  assert.match(css, /\.site-header \.header-row-library \.mobile-quick-action \{\s*display: none;/);
+});

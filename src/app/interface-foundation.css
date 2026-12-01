@@ -84,3 +84,14 @@ button:disabled {
 :root[data-motion='reduce'] .btn[aria-busy='true']::before {
   animation: none;
 }
+
+/* Library phone header: restore the wordmark/search composition without
+   changing the account header or desktop navigation. */
+@media (max-width: 639px) {
+  .site-header .header-row-library .brand > span {
+    display: block;
+  }
+  .site-header .header-row-library .mobile-quick-action {
+    display: none;
+  }
+}
