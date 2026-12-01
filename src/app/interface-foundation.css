@@ -85,13 +85,13 @@ button:disabled {
   animation: none;
 }
 
-/* Library phone header: restore the wordmark/search composition without
-   changing the account header or desktop navigation. */
+/* Shared phone header: wordmark and search on every non-account surface.
+   Account retains its dedicated tools; desktop navigation is unchanged. */
 @media (max-width: 639px) {
-  .site-header .header-row-library .brand > span {
+  .site-header .header-row:not(.header-row-account) .brand > span {
     display: block;
   }
-  .site-header .header-row-library .mobile-quick-action {
+  .site-header .header-row:not(.header-row-account) .mobile-quick-action {
     display: none;
   }
 }

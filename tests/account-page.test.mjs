@@ -574,13 +574,17 @@ test('Desktop upload action has one label and account page colors do not reach t
   assert.doesNotMatch(tokens, /body:has\(\.account-page, \.settings-page\)/);
 });
 
-test('Library phone header restores wordmark and hides upload without changing account selectors', () => {
+test('Shared phone header restores wordmark and search while excluding the account header', () => {
   const header = fs.readFileSync('src/components/Header.tsx', 'utf8');
-  assert.match(header, /path === '\/library' \? ' header-row-library' : ''/);
+  assert.doesNotMatch(header, /header-row-library/);
+  assert.match(header, /accountPage \? ' header-row-account' : ''/);
   const css = fs.readFileSync('src/app/interface-foundation.css', 'utf8');
   assert.match(
     css,
-    /@media \(max-width: 639px\) \{\s*\.site-header \.header-row-library \.brand > span \{\s*display: block;/,
+    /@media \(max-width: 639px\) \{\s*\.site-header \.header-row:not\(\.header-row-account\) \.brand > span \{\s*display: block;/,
   );
-  assert.match(css, /\.site-header \.header-row-library \.mobile-quick-action \{\s*display: none;/);
+  assert.match(
+    css,
+    /\.site-header \.header-row:not\(\.header-row-account\) \.mobile-quick-action \{\s*display: none;/,
+  );
 });

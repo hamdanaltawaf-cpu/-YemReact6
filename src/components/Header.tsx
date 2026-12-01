@@ -320,7 +320,7 @@ export function Header({
         aria-hidden={hiddenOnScroll ? true : undefined}
       >
         <div
-          className={`container header-row${path === '/library' ? ' header-row-library' : ''}${accountPage ? ' header-row-account' : ''}${accountPage && accountSearchOpen ? ' account-search-open' : ''}`}
+          className={`container header-row${accountPage ? ' header-row-account' : ''}${accountPage && accountSearchOpen ? ' account-search-open' : ''}`}
         >
           <Link href="/library" className="brand" aria-label="يمن رياكت. YEMREACT — المكتبة">
             <Qusasa size={38} />
