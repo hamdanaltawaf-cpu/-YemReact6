@@ -113,7 +113,7 @@ test('An active empty collection remains addressable for its fallback page but i
 test('Public card/masonry and logo preserve Stage 4 constraints', () => {
   const card = fs.readFileSync('src/components/ReactionCard.tsx', 'utf8');
   const masonry = fs.readFileSync('src/components/ReactionMasonry.tsx', 'utf8');
-  const fonts = fs.readFileSync('src/app/layout.tsx', 'utf8');
+  const fonts = fs.readFileSync('src/app/fonts.css', 'utf8');
   assert.match(card, /ReactionMenu/);
   assert.match(card, /videoSeconds\(reaction\.duration\)/);
   assert.doesNotMatch(card, /reaction\.characterName|reaction\.situation|save-button|card-caption/);
