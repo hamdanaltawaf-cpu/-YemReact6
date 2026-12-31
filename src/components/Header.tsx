@@ -15,7 +15,6 @@ import {
   Search,
   Send,
   Upload,
-  X,
   Settings2,
   UserRound,
 } from 'lucide-react';
@@ -166,29 +165,9 @@ export function Header({
   const accountArea = useRef<HTMLDivElement>(null);
   const accountTrigger = useRef<HTMLButtonElement>(null);
   const popover = useRef<HTMLDivElement>(null);
-  const [accountSearchOpen, setAccountSearchOpen] = useState(false);
-  const accountSearchButton = useRef<HTMLButtonElement>(null);
-  const searchInput = useRef<HTMLInputElement>(null);
-  function closeAccountSearch() {
-    setAccountSearchOpen(false);
-    requestAnimationFrame(() => accountSearchButton.current?.focus());
-  }
-  useEffect(() => {
-    if (!accountSearchOpen) return;
-    const frame = requestAnimationFrame(() => searchInput.current?.focus());
-    const escape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') closeAccountSearch();
-    };
-    window.addEventListener('keydown', escape);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('keydown', escape);
-    };
-  }, [accountSearchOpen]);
 
   useEffect(() => {
     setAccountPopover(false);
-    setAccountSearchOpen(false);
     setSearchFocus(false);
     setHiddenOnScroll(false);
     setQuery(path === '/library' ? searchQuery : '');
@@ -238,7 +217,7 @@ export function Header({
         return;
       // الاختصار يستهدف حقل البحث الموجود فقط: بلا حقل (مثل بوّابة الدخول) لا يبتلع المفتاح.
       const field = document.querySelector<HTMLInputElement>('#library-search');
-      if (path === '/account' && !breakpoint.matches) setAccountSearchOpen(true);
+      if (path === '/account' && window.matchMedia('(max-width: 639px)').matches) return;
       if (!field) return;
       event.preventDefault();
       if (breakpoint.matches) {
@@ -319,9 +298,7 @@ export function Header({
         inert={hiddenOnScroll}
         aria-hidden={hiddenOnScroll ? true : undefined}
       >
-        <div
-          className={`container header-row${accountPage ? ' header-row-account' : ''}${accountPage && accountSearchOpen ? ' account-search-open' : ''}`}
-        >
+        <div className={`container header-row${accountPage ? ' header-row-account' : ''}`}>
           <Link href="/library" className="brand" aria-label="يمن رياكت. YEMREACT — المكتبة">
             <Qusasa size={38} />
             <span>
@@ -343,24 +320,6 @@ export function Header({
             ))}
           </nav>
 
-          {accountPage && (
-            <button
-              ref={accountSearchButton}
-              type="button"
-              className="account-search-trigger"
-              aria-label="فتح البحث"
-              title="فتح البحث"
-              aria-controls="account-header-search"
-              aria-expanded={accountSearchOpen}
-              onClick={() => {
-                setHiddenOnScroll(false);
-                setAccountSearchOpen(true);
-              }}
-            >
-              <Search size={20} aria-hidden="true" />
-            </button>
-          )}
-
           <form
             id={accountPage ? 'account-header-search' : undefined}
             className="library-search"
@@ -373,7 +332,6 @@ export function Header({
             </label>
             <Search size={19} aria-hidden="true" />
             <input
-              ref={searchInput}
               id="library-search"
               type="search"
               name="q"
@@ -387,16 +345,6 @@ export function Header({
             <button type="submit" aria-label="تنفيذ البحث" title="ابحث عن رياكشن">
               <ArrowLeft size={17} aria-hidden="true" />
             </button>
-            {accountPage && (
-              <button
-                type="button"
-                className="account-search-close"
-                aria-label="إغلاق البحث"
-                onClick={closeAccountSearch}
-              >
-                <X size={19} aria-hidden="true" />
-              </button>
-            )}
           </form>
 
           {!accountPage && <UploadQuickAction mobile />}

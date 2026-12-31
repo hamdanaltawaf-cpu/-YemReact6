@@ -228,7 +228,7 @@ test('Account tools are moved to the header and are not duplicated in content', 
   assert.match(header, /account-header-tools/);
   assert.match(header, /aria-label="إرسال رياكشن"/);
   assert.match(header, /aria-label="الإعدادات"/);
-  assert.match(header, /closeAccountSearch/);
+  assert.doesNotMatch(header, /account-search-trigger|account-search-close|accountSearchOpen/);
 });
 test('Owner identity shows avatar initial and name — read-only since batch 3: no edit entry, no Google email anywhere', () => {
   const html = renderSurface({ user: MEMBER });
