@@ -757,7 +757,7 @@
   display: none;
 }
 
-/* الهاتف في الحساب: الشعار ثم البحث والإرسال والإعدادات، وحقل واحد عند الفتح. */
+/* الهاتف في الحساب: الشعار والإرسال والإعدادات، دون بحث. */
 @media (max-width: 639px) {
   .site-header .account-header-tools {
     display: flex;
@@ -773,27 +773,6 @@
   }
   .site-header .header-row-account .library-search {
     display: none;
-  }
-  .site-header .header-row-account .account-search-trigger {
-    display: grid;
-  }
-  .site-header .header-row-account.account-search-open .brand,
-  .site-header .header-row-account.account-search-open .header-actions,
-  .site-header .header-row-account.account-search-open .account-search-trigger {
-    display: none;
-  }
-  .site-header .header-row-account.account-search-open .library-search {
-    display: flex;
-    height: 48px;
-    gap: 4px;
-    padding-inline: 10px 1px;
-  }
-  .site-header .header-row-account.account-search-open .library-search button {
-    width: 44px;
-    height: 44px;
-  }
-  .site-header .header-row-account.account-search-open .library-search .account-search-close {
-    display: grid;
   }
 }
 
